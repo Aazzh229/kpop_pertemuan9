@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/product.dart';
+import '../theme_manager.dart';
 import 'edit_profile_page.dart';
 import 'order_detail_page.dart';
 import 'landing_page.dart';
@@ -21,6 +22,7 @@ class ProfilePage extends StatefulWidget {
 
 class _ProfilePageState extends State<ProfilePage> with SingleTickerProviderStateMixin {
   late TabController _tabController;
+  late bool _isDarkMode;
 
   // Dummy Orders
   List<OrderItem> myOrders = [];
@@ -29,6 +31,8 @@ class _ProfilePageState extends State<ProfilePage> with SingleTickerProviderStat
   void initState() {
     super.initState();
     _tabController = TabController(length: 5, vsync: this);
+    _isDarkMode = ThemeManager.isDarkMode;
+    ThemeManager.themeModeNotifier.addListener(_updateThemeMode);
 
     // Initialize dummy orders
     if (allProducts.isNotEmpty) {
@@ -46,8 +50,15 @@ class _ProfilePageState extends State<ProfilePage> with SingleTickerProviderStat
 
   @override
   void dispose() {
+    ThemeManager.themeModeNotifier.removeListener(_updateThemeMode);
     _tabController.dispose();
     super.dispose();
+  }
+
+  void _updateThemeMode() {
+    setState(() {
+      _isDarkMode = ThemeManager.isDarkMode;
+    });
   }
 
   void _changeOrderStatus(OrderItem order, String newStatus) {
@@ -62,12 +73,12 @@ class _ProfilePageState extends State<ProfilePage> with SingleTickerProviderStat
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.grey[50],
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
-        title: const Text('Profil Saya', style: TextStyle(color: Colors.black87, fontWeight: FontWeight.bold)),
-        backgroundColor: Colors.white,
+        title: const Text('Profil Saya', style: TextStyle(fontWeight: FontWeight.bold)),
+        backgroundColor: Theme.of(context).appBarTheme.backgroundColor,
         elevation: 1,
-        iconTheme: const IconThemeData(color: Colors.black87),
+        iconTheme: Theme.of(context).appBarTheme.iconTheme,
         actions: [
           IconButton(
             icon: const Icon(Icons.logout, color: Colors.red),
@@ -111,7 +122,7 @@ class _ProfilePageState extends State<ProfilePage> with SingleTickerProviderStat
               children: [
                 CircleAvatar(
                   radius: 40,
-                  backgroundColor: Colors.pink[100],
+                  backgroundColor: Theme.of(context).brightness == Brightness.dark ? Colors.grey[700] : Colors.pink[100],
                   backgroundImage: const NetworkImage('https://i.pravatar.cc/150?img=47'),
                 ),
                 const SizedBox(width: 20),
@@ -137,6 +148,22 @@ class _ProfilePageState extends State<ProfilePage> with SingleTickerProviderStat
             ),
           ),
           const SizedBox(height: 8),
+          Container(
+            margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            decoration: BoxDecoration(
+              color: Theme.of(context).cardColor,
+              borderRadius: BorderRadius.circular(16),
+            ),
+            child: SwitchListTile(
+              title: const Text('Mode Gelap'),
+              subtitle: const Text('Simpan preferensi tema saat login kembali'),
+              value: _isDarkMode,
+              activeThumbColor: Colors.pink,
+              onChanged: (value) {
+                ThemeManager.setDarkMode(value);
+              },
+            ),
+          ),
 
           // Banner Placeholder for Login/Signup (Visible if guest, but we assume logged in for dummy)
           // Container(

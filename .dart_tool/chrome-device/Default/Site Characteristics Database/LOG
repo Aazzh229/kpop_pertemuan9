@@ -1,3 +1,7 @@
-2026/05/02-21:17:13.000 1324 Reusing MANIFEST C:\Users\AINURA~1\AppData\Local\Temp\flutter_tools.6c7ce61c\flutter_tools_chrome_device.7e55d09f\Default\Site Characteristics Database/MANIFEST-000001
-2026/05/02-21:17:13.001 1324 Recovering log #3
-2026/05/02-21:17:13.001 1324 Reusing old log C:\Users\AINURA~1\AppData\Local\Temp\flutter_tools.6c7ce61c\flutter_tools_chrome_device.7e55d09f\Default\Site Characteristics Database/000003.log 
+2026/06/04-00:08:16.895 1964 Reusing MANIFEST C:\Users\AINURA~1\AppData\Local\Temp\flutter_tools.435e3e08\flutter_tools_chrome_device.c383800f\Default\Site Characteristics Database/MANIFEST-000001
+2026/06/04-00:08:16.896 1964 Recovering log #3
+2026/06/04-00:08:16.896 1964 Level-0 table #6: started
+2026/06/04-00:08:16.912 1964 Level-0 table #6: 290 bytes OK
+2026/06/04-00:08:16.912 1964 Recovering log #6
+2026/06/04-00:08:16.913 1964 Reusing old log C:\Users\AINURA~1\AppData\Local\Temp\flutter_tools.435e3e08\flutter_tools_chrome_device.c383800f\Default\Site Characteristics Database/000006.log 
+2026/06/04-00:08:16.915 1964 Delete type=0 #3

@@ -29,7 +29,7 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       key: _scaffoldKey,
-      backgroundColor: Colors.white,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       endDrawer: const CartDrawer(), 
       body: Center(
         child: ConstrainedBox(
@@ -40,7 +40,6 @@ class _HomePageState extends State<HomePage> {
               headerSliverBuilder: (context, innerBoxIsScrolled) {
                 return [
                   SliverAppBar(
-                    backgroundColor: Colors.white,
                     automaticallyImplyLeading: false,
                     title: Image.asset('lib/assets/kstore-header-pop.png', height: 40),
                     floating: true,
@@ -128,10 +127,12 @@ class _HomePageState extends State<HomePage> {
                   SliverPersistentHeader(
                     pinned: true,
                     delegate: _SliverAppBarDelegate(
-                      const TabBar(
-                        labelColor: Colors.black, unselectedLabelColor: Colors.grey,
-                        indicatorColor: Colors.black, indicatorWeight: 3,
-                        tabs: [Tab(text: 'NEW'), Tab(text: 'SECOND')],
+                      TabBar(
+                        labelColor: Theme.of(context).textTheme.bodyLarge?.color ?? Colors.black,
+                        unselectedLabelColor: Colors.grey,
+                        indicatorColor: Theme.of(context).colorScheme.secondary,
+                        indicatorWeight: 3,
+                        tabs: const [Tab(text: 'NEW'), Tab(text: 'SECOND')],
                       ),
                     ),
                   ),
@@ -251,7 +252,7 @@ class _SliverAppBarDelegate extends SliverPersistentHeaderDelegate {
   @override
   double get maxExtent => _tabBar.preferredSize.height;
   @override
-  Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) => Container(color: Colors.white, child: _tabBar);
+  Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) => Container(color: Theme.of(context).scaffoldBackgroundColor, child: _tabBar);
   @override
   bool shouldRebuild(_SliverAppBarDelegate oldDelegate) => false;
 }
